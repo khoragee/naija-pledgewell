@@ -17,7 +17,7 @@ Pledgewell puts the levy in a Gno realm that nobody controls:
 |---|---|
 | Levy realm | [`gno.land/r/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/levy/v1`](https://onyx.testnets.gno.land/r/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/levy/v1) |
 | Assurance engine package | [`gno.land/p/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/assurance/v0`](https://onyx.testnets.gno.land/p/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/assurance/v0) |
-| Web app | _link added after deploy_ |
+| Web app | [naijapledgewell.vercel.app](https://naijapledgewell.vercel.app) |
 | Demo video | _coming_ |
 
 Deploy transactions on `onyx-1`: package `pgdHhYZKZTymwIdayD7djmtIO95h9rzxH1D5yfUr+3Q=`, realm v1 `p+ZtbL04bXNW3IYmjZ8DqAmYoleEZR8VUv/wIsZD/hk=`. (`levy/v0` is the same realm without the JSON read API; the app uses v1.)
