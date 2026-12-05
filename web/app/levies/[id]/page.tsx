@@ -105,8 +105,8 @@ export default function LevyPage({ params }: { params: Promise<{ id: string }> }
               {[...l.pledgers].sort((a, b) => b.amount - a.amount).map((p) => (
                 <li key={p.address} className="flex items-center justify-between gap-3 py-2">
                   <Addr a={p.address} />
-                  <span className="text-right">
-                    <span className="font-medium">{gnot(p.amount)}</span>
+                  <span className="shrink-0 text-right">
+                    <span className="whitespace-nowrap font-medium">{gnot(p.amount)}</span>
                     <span className="block text-xs text-neutral-500">{l.raised ? Math.round((p.amount / l.raised) * 100) : 0}% of the vote</span>
                   </span>
                 </li>

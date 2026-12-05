@@ -42,10 +42,10 @@ export function Addr({ a, label }: { a: string; label?: string }) {
           setTimeout(() => setCopied(false), 1200);
         });
       }}
-      className="inline-flex items-center gap-1.5 rounded-md font-mono text-[13px] text-neutral-700 hover:text-emerald-700"
+      className="inline-flex min-w-0 items-center gap-1.5 rounded-md text-left font-mono text-[13px] text-neutral-700 hover:text-emerald-700"
     >
       {label && <span className="font-sans text-neutral-500">{label}</span>}
-      {proof ? a : shortAddr(a)}
+      <span className={proof ? "break-all" : ""}>{proof ? a : shortAddr(a)}</span>
       {you && <span className="rounded bg-emerald-50 px-1.5 font-sans text-[11px] font-medium text-emerald-700">you</span>}
       {copied && <span className="font-sans text-[11px] text-emerald-700">copied</span>}
     </button>

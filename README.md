@@ -22,6 +22,17 @@ Pledgewell puts the levy in a Gno realm that nobody controls:
 
 Deploy transactions on `onyx-1`: package `pgdHhYZKZTymwIdayD7djmtIO95h9rzxH1D5yfUr+3Q=`, realm v1 `p+ZtbL04bXNW3IYmjZ8DqAmYoleEZR8VUv/wIsZD/hk=`. (`levy/v0` is the same realm without the JSON read API; the app uses v1.)
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Home](docs/screenshots/01-home.jpg) | ![Levy page](docs/screenshots/02-levy-page.jpg) |
+| Home | Levy #1: funded by two residents, stage 1 paid |
+| ![Decision log verified](docs/screenshots/03-decision-log-verified.jpg) | ![Terms mismatch refused](docs/screenshots/04-terms-mismatch-refused.jpg) |
+| Decision log re-verified in the browser | A vote on tampered terms, refused on chain |
+| ![Attack playground](docs/screenshots/05-attack-playground.jpg) | ![Start a levy](docs/screenshots/06-start-a-levy.jpg) |
+| Attack playground | Start a levy, with the organiser's bonus |
+
 ## Proof: a real levy on Onyx
 
 Levy #1, "New transformer for Ekpan Close" (10 GNOT goal, 0.5 GNOT bonus, two pledgers at 5 GNOT each, vendor paid stage 1), run with three wallets: organiser, resident and vendor. Every attack below was sent as a real transaction and refused by the realm:
