@@ -22,6 +22,24 @@ Pledgewell puts the levy in a Gno realm that nobody controls:
 
 Deploy transactions on `onyx-1`: package `pgdHhYZKZTymwIdayD7djmtIO95h9rzxH1D5yfUr+3Q=`, realm v1 `p+ZtbL04bXNW3IYmjZ8DqAmYoleEZR8VUv/wIsZD/hk=`. (`levy/v0` is the same realm without the JSON read API; the app uses v1.)
 
+## Proof: a real levy on Onyx
+
+Levy #1, "New transformer for Ekpan Close" (10 GNOT goal, 0.5 GNOT bonus, two pledgers at 5 GNOT each, vendor paid stage 1), run with three wallets: organiser, resident and vendor. Every attack below was sent as a real transaction and refused by the realm:
+
+| # | Who | What happened |
+|---|---|---|
+| 5 | Resident | ⛔ `UNAPPROVED_PAYEE`: tried to invoice as the vendor |
+| 6, 7 | Vendor | ⛔ `OVER_QUOTE`: asked 6 GNOT, stage cap is 5 |
+| 8 | Vendor | Invoiced stage 1: 5 GNOT, ref INV-001 |
+| 9 | Resident | ⛔ `TERMS_MISMATCH`: signed terms a hacked page showed (1/10 of the amount) |
+| 10 | Resident | Approved with the real terms (50%, not yet a majority) |
+| 11 | Resident | ⛔ `QUORUM_NOT_MET`: tried to force the payout early |
+| 12–13 | Organiser | Approved → 100% → **vendor paid 5 GNOT** |
+| 14 | Organiser | ⛔ `LOOKALIKE`: tried to swap in an address imitating the vendor |
+| 15 | Vendor | ⛔ `DUPLICATE_INVOICE`: re-billed INV-001 |
+
+15 log entries, 7 blocked attempts. Log head: `7249af964713c67cd1e9c78715a25d1e8bbd540914db04f2caabbc4564cc3122`. Re-verify it on the [levy page](https://naijapledgewell.vercel.app/levies/1) ("Verify log in my browser") or read it raw on [gnoweb](https://onyx.testnets.gno.land/r/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/levy/v1:1).
+
 ## The 7 checks
 
 | # | Check | What happens |
