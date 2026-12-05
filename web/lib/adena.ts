@@ -12,6 +12,8 @@ declare global {
       SwitchNetwork?: (chainId: string) => Promise<AdenaResp>;
       AddNetwork?: (n: { chainId: string; chainName: string; rpcUrl: string }) => Promise<AdenaResp>;
       DoContract: (tx: any) => Promise<AdenaResp>;
+      Disconnect?: () => Promise<AdenaResp>;
+      On?: (event: "changedAccount" | "changedNetwork", cb: (v: string) => void) => void;
     };
   }
 }
@@ -28,6 +30,14 @@ export async function connect(): Promise<string> {
   const addr = acc?.data?.address;
   if (!addr) throw new Error(acc?.message || "Could not read your Adena account.");
   return addr;
+}
+
+// Ends the site's session. Newer Adena versions also revoke the site's
+// connection; older ones keep it, so the app forgets the wallet either way.
+export async function disconnect() {
+  try {
+    await window.adena?.Disconnect?.();
+  } catch {}
 }
 
 export async function currentAccount(): Promise<{ address: string; chainId: string } | null> {

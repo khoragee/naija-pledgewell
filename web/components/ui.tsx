@@ -7,22 +7,22 @@ import { useApp } from "./providers";
 export function Money({ u, big = false }: { u: number; big?: boolean }) {
   return (
     <span className="inline-flex flex-col leading-tight">
-      <span className={big ? "text-2xl font-semibold tracking-tight text-slate-900" : "font-medium text-slate-900"}>{gnot(u)}</span>
-      <span className="text-xs text-slate-500">{naira(u)}</span>
+      <span className={big ? "text-2xl font-semibold tracking-tight text-neutral-900" : "font-medium text-neutral-900"}>{gnot(u)}</span>
+      <span className="text-xs text-neutral-500">{naira(u)}</span>
     </span>
   );
 }
 
 export function Status({ s }: { s: string }) {
-  const v = statusLabel[s] ?? { text: s, cls: "bg-slate-100 text-slate-700 ring-slate-200" };
-  return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${v.cls}`}>{v.text}</span>;
+  const v = statusLabel[s] ?? { text: s, cls: "bg-neutral-100 text-neutral-700 ring-neutral-200" };
+  return <span className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${v.cls}`}>{v.text}</span>;
 }
 
 export function Progress({ have, want }: { have: number; want: number }) {
   const pct = want > 0 ? Math.min(100, (have / want) * 100) : 0;
   return (
-    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
-      <div className="h-full rounded-full bg-emerald-600 transition-all" style={{ width: `${pct}%` }} />
+    <div className="h-2 w-full overflow-hidden rounded-full bg-neutral-100">
+      <div className="h-full rounded-full bg-gradient-to-r from-brand-700 to-brand-500 transition-all" style={{ width: `${pct}%` }} />
     </div>
   );
 }
@@ -30,7 +30,7 @@ export function Progress({ have, want }: { have: number; want: number }) {
 export function Addr({ a, label }: { a: string; label?: string }) {
   const { proof, address } = useApp();
   const [copied, setCopied] = useState(false);
-  if (!a) return <span className="text-slate-400">—</span>;
+  if (!a) return <span className="text-neutral-400">—</span>;
   const you = address === a;
   return (
     <button
@@ -42,9 +42,9 @@ export function Addr({ a, label }: { a: string; label?: string }) {
           setTimeout(() => setCopied(false), 1200);
         });
       }}
-      className="inline-flex items-center gap-1.5 rounded-md font-mono text-[13px] text-slate-700 hover:text-emerald-700"
+      className="inline-flex items-center gap-1.5 rounded-md font-mono text-[13px] text-neutral-700 hover:text-emerald-700"
     >
-      {label && <span className="font-sans text-slate-500">{label}</span>}
+      {label && <span className="font-sans text-neutral-500">{label}</span>}
       {proof ? a : shortAddr(a)}
       {you && <span className="rounded bg-emerald-50 px-1.5 font-sans text-[11px] font-medium text-emerald-700">you</span>}
       {copied && <span className="font-sans text-[11px] text-emerald-700">copied</span>}
@@ -53,7 +53,7 @@ export function Addr({ a, label }: { a: string; label?: string }) {
 }
 
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-2xl border border-slate-200 bg-white p-6 shadow-sm ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl border border-neutral-200 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${className}`}>{children}</div>;
 }
 
 export function Button({
@@ -72,17 +72,17 @@ export function Button({
   className?: string;
 }) {
   const v = {
-    primary: "bg-emerald-700 text-white hover:bg-emerald-800 disabled:bg-emerald-300",
-    secondary: "bg-white text-slate-900 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 disabled:text-slate-400",
+    primary: "bg-neutral-950 text-white shadow-sm hover:bg-neutral-800 disabled:bg-neutral-300",
+    secondary: "bg-white text-neutral-900 ring-1 ring-inset ring-neutral-200 shadow-xs hover:bg-neutral-50 disabled:text-neutral-400",
     danger: "bg-rose-600 text-white hover:bg-rose-700 disabled:bg-rose-300",
-    ghost: "text-slate-700 hover:bg-slate-100",
+    ghost: "text-neutral-700 hover:bg-neutral-100",
   }[variant];
   return (
     <button
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed ${v} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed ${v} ${className}`}
     >
       {children}
     </button>
@@ -92,7 +92,7 @@ export function Button({
 export function Proof({ children }: { children: React.ReactNode }) {
   const { proof } = useApp();
   if (!proof) return null;
-  return <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3 font-mono text-xs text-slate-600">{children}</div>;
+  return <div className="rounded-lg border border-dashed border-neutral-300 bg-neutral-50 p-3 font-mono text-xs text-neutral-600">{children}</div>;
 }
 
 export function Spinner() {

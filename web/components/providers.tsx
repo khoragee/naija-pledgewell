@@ -1,13 +1,14 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { connect, currentAccount } from "@/lib/adena";
+import { connect, currentAccount, disconnect } from "@/lib/adena";
 
 type Ctx = {
   address: string | null;
   connecting: boolean;
   error: string | null;
   connectWallet: () => Promise<string | null>;
+  disconnectWallet: () => void;
   proof: boolean;
   setProof: (v: boolean) => void;
   toast: (t: Toast) => void;
@@ -34,8 +35,24 @@ export function Providers({ children }: { children: React.ReactNode }) {
     try {
       setProofState(localStorage.getItem("pw-proof") === "1");
     } catch {}
-    // Adena injects shortly after load.
+    // Restore a session only if the user connected here before and didn't
+    // disconnect. Adena injects shortly after page load.
+    let remembered = false;
+    try {
+      remembered = localStorage.getItem("pw-wallet") === "1";
+    } catch {}
     const t = setTimeout(async () => {
+      // Follow account switches inside Adena while connected.
+      try {
+        window.adena?.On?.("changedAccount", (a) => {
+          let on = false;
+          try {
+            on = localStorage.getItem("pw-wallet") === "1";
+          } catch {}
+          if (on) setAddress(a || null);
+        });
+      } catch {}
+      if (!remembered) return;
       const acc = await currentAccount();
       if (acc) setAddress(acc.address);
     }, 400);
@@ -55,6 +72,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
     try {
       const a = await connect();
       setAddress(a);
+      try {
+        localStorage.setItem("pw-wallet", "1");
+      } catch {}
       return a;
     } catch (e) {
       setError((e as Error).message);
@@ -64,6 +84,14 @@ export function Providers({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const disconnectWallet = useCallback(() => {
+    setAddress(null);
+    try {
+      localStorage.removeItem("pw-wallet");
+    } catch {}
+    disconnect();
+  }, []);
+
   const toast = useCallback((t: Toast) => {
     const id = Date.now() + Math.random();
     setToasts((x) => [...x, { ...t, id }]);
@@ -71,21 +99,21 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <AppCtx.Provider value={{ address, connecting, error, connectWallet, proof, setProof, toast }}>
+    <AppCtx.Provider value={{ address, connecting, error, connectWallet, disconnectWallet, proof, setProof, toast }}>
       {children}
       <div className="fixed bottom-4 right-4 z-50 flex w-[min(92vw,380px)] flex-col gap-2">
         {toasts.map((t) => (
           <div
             key={t.id}
             className={`rounded-xl border bg-white p-4 shadow-lg ${
-              t.kind === "err" ? "border-rose-200" : t.kind === "ok" ? "border-emerald-200" : "border-slate-200"
+              t.kind === "err" ? "border-rose-200" : t.kind === "ok" ? "border-emerald-200" : "border-neutral-200"
             }`}
           >
-            <p className={`text-sm font-semibold ${t.kind === "err" ? "text-rose-700" : t.kind === "ok" ? "text-emerald-700" : "text-slate-900"}`}>
+            <p className={`text-sm font-semibold ${t.kind === "err" ? "text-rose-700" : t.kind === "ok" ? "text-emerald-700" : "text-neutral-900"}`}>
               {t.title}
             </p>
-            {t.body && <p className="mt-1 text-sm text-slate-600">{t.body}</p>}
-            {t.hash && <p className="mt-2 break-all font-mono text-[11px] text-slate-500">tx {t.hash}</p>}
+            {t.body && <p className="mt-1 text-sm text-neutral-600">{t.body}</p>}
+            {t.hash && <p className="mt-2 break-all font-mono text-[11px] text-neutral-500">tx {t.hash}</p>}
           </div>
         ))}
       </div>

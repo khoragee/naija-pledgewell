@@ -27,33 +27,33 @@ export default function LevyPage({ params }: { params: Promise<{ id: string }> }
     return (
       <div className="mx-auto max-w-3xl px-5 py-20 text-center">
         <h1 className="text-2xl font-semibold">{error === "Levy not found" ? "Levy not found" : "Couldn't read the chain"}</h1>
-        <p className="mt-2 text-slate-600">{error}</p>
+        <p className="mt-2 text-neutral-600">{error}</p>
         <Link href="/levies" className="mt-6 inline-block font-semibold text-emerald-700">← All levies</Link>
       </div>
     );
   }
-  if (!l) return <div className="mx-auto max-w-6xl px-5 py-12"><div className="h-64 animate-pulse rounded-2xl bg-slate-100" /></div>;
+  if (!l) return <div className="mx-auto max-w-6xl px-5 py-12"><div className="h-64 animate-pulse rounded-2xl bg-neutral-100" /></div>;
 
   const me = address ?? "";
   const myPledge = l.pledgers.find((p) => p.address === me);
   const role = me === l.organiser ? "organiser" : me === l.vendor ? "vendor" : myPledge ? "pledger" : me ? "visitor" : "guest";
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-10">
-      <Link href="/levies" className="text-sm text-slate-500 hover:text-slate-900">← All levies</Link>
+    <div className="container-page py-10">
+      <Link href="/levies" className="text-sm text-neutral-500 hover:text-neutral-900">← All levies</Link>
       <div className="mt-3 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-3xl font-semibold tracking-tight">{l.title}</h1>
+            <h1 className="text-3xl font-semibold tracking-tighter md:text-4xl">{l.title}</h1>
             <Status s={l.status} />
           </div>
           <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm">
             <Addr a={l.organiser} label="Organiser" />
             <Addr a={l.vendor} label="Vendor" />
-            {me && <span className="text-slate-500">You are: <b className="text-slate-800">{role}</b></span>}
+            {me && <span className="text-neutral-500">You are: <b className="text-neutral-800">{role}</b></span>}
           </div>
         </div>
-        <a href={`${GNOWEB}/r/${OWNER}/levy/v1:${l.id}`} target="_blank" rel="noreferrer" className="text-sm font-medium text-slate-600 hover:text-emerald-700">
+        <a href={`${GNOWEB}/r/${OWNER}/levy/v1:${l.id}`} target="_blank" rel="noreferrer" className="text-sm font-medium text-neutral-600 hover:text-emerald-700">
           View raw on gnoweb ↗
         </a>
       </div>
@@ -75,10 +75,10 @@ export default function LevyPage({ params }: { params: Promise<{ id: string }> }
           <Card>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-sm text-slate-500">Raised</p>
+                <p className="text-sm text-neutral-500">Raised</p>
                 <Money u={l.raised} big />
               </div>
-              <div className="text-right text-sm text-slate-500">
+              <div className="text-right text-sm text-neutral-500">
                 <p>Goal {gnot(l.quote)}</p>
                 <p>{naira(l.quote)}</p>
               </div>
@@ -99,15 +99,15 @@ export default function LevyPage({ params }: { params: Promise<{ id: string }> }
         <aside className="space-y-6">
           <Actions l={l} me={me} role={role} myPledge={myPledge?.amount ?? 0} refunded={!!myPledge?.refunded} act={act} busy={busy} />
           <Card>
-            <p className="text-sm font-semibold text-slate-900">Pledgers ({l.pledgers.length})</p>
-            <ul className="mt-3 divide-y divide-slate-100 text-sm">
-              {l.pledgers.length === 0 && <li className="py-2 text-slate-500">No pledges yet.</li>}
+            <p className="text-sm font-semibold text-neutral-900">Pledgers ({l.pledgers.length})</p>
+            <ul className="mt-3 divide-y divide-neutral-100 text-sm">
+              {l.pledgers.length === 0 && <li className="py-2 text-neutral-500">No pledges yet.</li>}
               {[...l.pledgers].sort((a, b) => b.amount - a.amount).map((p) => (
                 <li key={p.address} className="flex items-center justify-between gap-3 py-2">
                   <Addr a={p.address} />
                   <span className="text-right">
                     <span className="font-medium">{gnot(p.amount)}</span>
-                    <span className="block text-xs text-slate-500">{l.raised ? Math.round((p.amount / l.raised) * 100) : 0}% of the vote</span>
+                    <span className="block text-xs text-neutral-500">{l.raised ? Math.round((p.amount / l.raised) * 100) : 0}% of the vote</span>
                   </span>
                 </li>
               ))}
@@ -122,8 +122,8 @@ export default function LevyPage({ params }: { params: Promise<{ id: string }> }
 function Stat({ k, v }: { k: string; v: string }) {
   return (
     <div>
-      <dt className="text-slate-500">{k}</dt>
-      <dd className="mt-0.5 font-medium text-slate-900">{v}</dd>
+      <dt className="text-neutral-500">{k}</dt>
+      <dd className="mt-0.5 font-medium text-neutral-900">{v}</dd>
     </div>
   );
 }
@@ -131,28 +131,28 @@ function Stat({ k, v }: { k: string; v: string }) {
 function Milestones({ l }: { l: LevyDetail }) {
   return (
     <Card>
-      <p className="text-sm font-semibold text-slate-900">Payment stages</p>
+      <p className="text-sm font-semibold text-neutral-900">Payment stages</p>
       <ol className="mt-4 space-y-3">
         {l.milestones.map((m, i) => {
           const current = i === l.next && l.status === "funded";
           return (
-            <li key={i} className={`rounded-xl border p-4 ${current ? "border-emerald-300 bg-emerald-50/40" : "border-slate-200"}`}>
+            <li key={i} className={`rounded-xl border p-4 ${current ? "border-emerald-300 bg-emerald-50/40" : "border-neutral-200"}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-medium">Stage {i + 1} · up to {gnot(m.cap)}</span>
-                <span className={`text-xs font-medium ${m.status === "paid" ? "text-emerald-700" : m.status === "voting" ? "text-sky-700" : "text-slate-500"}`}>
+                <span className={`text-xs font-medium ${m.status === "paid" ? "text-emerald-700" : m.status === "voting" ? "text-sky-700" : "text-neutral-500"}`}>
                   {m.status === "paid" ? "✓ Paid" : m.status === "voting" ? "Residents voting" : current ? "Waiting for vendor's invoice" : "Not started"}
                 </span>
               </div>
               {m.ref && (
-                <div className="mt-2 text-sm text-slate-600">
+                <div className="mt-2 text-sm text-neutral-600">
                   Invoice <b>{m.ref}</b> for <b>{gnot(m.amount)}</b>
                   {m.status !== "paid" && l.raised > 0 && (
                     <div className="mt-2">
-                      <div className="flex h-2 overflow-hidden rounded-full bg-slate-100">
+                      <div className="flex h-2 overflow-hidden rounded-full bg-neutral-100">
                         <div className="bg-emerald-600" style={{ width: `${(m.for / l.raised) * 100}%` }} />
                         <div className="bg-rose-400" style={{ width: `${(m.against / l.raised) * 100}%` }} />
                       </div>
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="mt-1 text-xs text-neutral-500">
                         Approve {Math.round((m.for / l.raised) * 100)}% · Reject {Math.round((m.against / l.raised) * 100)}% · needs more than 50%
                       </p>
                     </div>
@@ -177,8 +177,8 @@ function Log({ l }: { l: LevyDetail }) {
     <Card>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-semibold text-slate-900">Decision log</p>
-          <p className="text-xs text-slate-500">{l.log.length} entries · {refused} blocked attempt{refused === 1 ? "" : "s"} · append-only, hash-chained</p>
+          <p className="text-sm font-semibold text-neutral-900">Decision log</p>
+          <p className="text-xs text-neutral-500">{l.log.length} entries · {refused} blocked attempt{refused === 1 ? "" : "s"} · append-only, hash-chained</p>
         </div>
         <Button variant="secondary" onClick={async () => setCheck(await verifyLog(l.log, l.logHead))}>
           Verify log in my browser
@@ -195,14 +195,14 @@ function Log({ l }: { l: LevyDetail }) {
         {[...l.log].reverse().map((e) => {
           const bad = e.action.startsWith("REFUSED");
           return (
-            <li key={e.n} className={`rounded-lg border p-3 text-sm ${bad ? "border-rose-200 bg-rose-50/60" : "border-slate-100"}`}>
+            <li key={e.n} className={`rounded-lg border p-3 text-sm ${bad ? "border-rose-200 bg-rose-50/60" : "border-neutral-100"}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className={`font-medium ${bad ? "text-rose-700" : "text-slate-900"}`}>{bad ? "⛔ " : ""}{describeAction(e.action)}</span>
-                <span className="text-xs text-slate-500">#{e.n} · {when(e.time)}</span>
+                <span className={`font-medium ${bad ? "text-rose-700" : "text-neutral-900"}`}>{bad ? "⛔ " : ""}{describeAction(e.action)}</span>
+                <span className="text-xs text-neutral-500">#{e.n} · {when(e.time)}</span>
               </div>
-              <p className={`mt-1 ${bad ? "text-rose-800" : "text-slate-600"}`}>{e.detail}</p>
+              <p className={`mt-1 ${bad ? "text-rose-800" : "text-neutral-600"}`}>{e.detail}</p>
               <div className="mt-1 text-xs"><Addr a={e.actor} label="by" /></div>
-              {proof && <p className="mt-1 break-all font-mono text-[11px] text-slate-400">{e.action} · hash {e.hash}</p>}
+              {proof && <p className="mt-1 break-all font-mono text-[11px] text-neutral-400">{e.action} · hash {e.hash}</p>}
             </li>
           );
         })}
@@ -233,7 +233,7 @@ function Actions({
     return (
       <Card>
         <p className="font-semibold">Take part</p>
-        <p className="mt-1 text-sm text-slate-600">Connect your Adena wallet (Onyx testnet) to pledge, vote or claim.</p>
+        <p className="mt-1 text-sm text-neutral-600">Connect your Adena wallet (Onyx testnet) to pledge, vote or claim.</p>
         <Button className="mt-4 w-full" onClick={connectWallet}>Connect Adena</Button>
       </Card>
     );
@@ -250,7 +250,7 @@ function Actions({
       {l.status === "open" && (
         <Card>
           <p className="font-semibold">Pledge to this levy</p>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-neutral-600">
             Still needed: <b>{gnot(remaining)}</b> ({naira(remaining)}). If the goal isn&apos;t met by {when(l.deadline)}, you get it back plus a share of the{" "}
             {gnot(l.bonus)} bonus.
           </p>
@@ -260,8 +260,8 @@ function Actions({
           </div>
           <div className="mt-3">{B("Pledge", "Pledge", [id], toUgnot(amt))}</div>
           {myPledge > 0 && (
-            <div className="mt-4 border-t border-slate-100 pt-4">
-              <p className="text-sm text-slate-600">Your pledge: <b>{gnot(myPledge)}</b>. You can take it back while the levy is open.</p>
+            <div className="mt-4 border-t border-neutral-100 pt-4">
+              <p className="text-sm text-neutral-600">Your pledge: <b>{gnot(myPledge)}</b>. You can take it back while the levy is open.</p>
               <div className="mt-3">{B("Withdraw my pledge", "Unpledge", [id], 0, "secondary")}</div>
             </div>
           )}
@@ -271,7 +271,7 @@ function Actions({
       {l.status === "failed" && myPledge > 0 && (
         <Card>
           <p className="font-semibold">The goal was missed</p>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-neutral-600">
             {refunded ? "You've already been refunded." : <>You get back <b>{gnot(myPledge)}</b> plus about <b>{gnot(Math.floor((l.bonus * myPledge) / l.raised))}</b> from the organiser&apos;s bonus.</>}
           </p>
           {!refunded && <div className="mt-4">{B("Claim refund + bonus", "ClaimRefund", [id])}</div>}
@@ -285,7 +285,7 @@ function Actions({
       {role === "vendor" && l.status === "funded" && m && m.status === "awaiting invoice" && (
         <Card>
           <p className="font-semibold">Invoice stage {l.next + 1}</p>
-          <p className="mt-1 text-sm text-slate-600">Up to {gnot(m.cap)}. Use a new invoice number each time.</p>
+          <p className="mt-1 text-sm text-neutral-600">Up to {gnot(m.cap)}. Use a new invoice number each time.</p>
           <input className="input mt-4" placeholder="Invoice number, e.g. INV-001" value={ref} onChange={(e) => setRef(e.target.value)} />
           <input className="input mt-2" inputMode="decimal" placeholder={`Amount in GNOT (max ${m.cap / UGNOT})`} value={invAmt} onChange={(e) => setInvAmt(e.target.value)} />
           <div className="mt-3">{B("Submit invoice", "SubmitInvoice", [id, ref.trim(), String(toUgnot(invAmt))])}</div>
@@ -295,8 +295,8 @@ function Actions({
       {l.status === "funded" && (approvedHeld || cooldownOver) && (
         <Card>
           <p className="font-semibold">Anyone can push this forward</p>
-          {approvedHeld && <><p className="mt-1 text-sm text-slate-600">Stage {l.next + 1} is approved but was held back.</p><div className="mt-3">{B("Release approved payment", "Release", [id])}</div></>}
-          {cooldownOver && <><p className="mt-3 text-sm text-slate-600">The 72-hour freeze is over and nobody vetoed the new vendor.</p><div className="mt-3">{B("Apply vendor change", "FinalizeVendorChange", [id], 0, "secondary")}</div></>}
+          {approvedHeld && <><p className="mt-1 text-sm text-neutral-600">Stage {l.next + 1} is approved but was held back.</p><div className="mt-3">{B("Release approved payment", "Release", [id])}</div></>}
+          {cooldownOver && <><p className="mt-3 text-sm text-neutral-600">The 72-hour freeze is over and nobody vetoed the new vendor.</p><div className="mt-3">{B("Apply vendor change", "FinalizeVendorChange", [id], 0, "secondary")}</div></>}
         </Card>
       )}
 
@@ -304,7 +304,7 @@ function Actions({
         <Card>
           <p className="font-semibold">Your protections</p>
           {l.pendingVendor && <div className="mt-3">{B("Veto the vendor change", "VetoVendorChange", [id], 0, "secondary")}</div>}
-          <p className="mt-3 text-sm text-slate-600">If the vendor disappears or the project goes bad, vote to stop it. With a majority, all unpaid money comes back.</p>
+          <p className="mt-3 text-sm text-neutral-600">If the vendor disappears or the project goes bad, vote to stop it. With a majority, all unpaid money comes back.</p>
           <div className="mt-3">{B("Vote to stop the project", "VoteAbort", [id], 0, "danger")}</div>
         </Card>
       )}
@@ -312,7 +312,7 @@ function Actions({
       {l.aborted && myPledge > 0 && (
         <Card>
           <p className="font-semibold">Get your share back</p>
-          <p className="mt-1 text-sm text-slate-600">About {gnot(Math.floor(((l.quote - l.paid) * myPledge) / l.raised))} of the unspent money is yours.</p>
+          <p className="mt-1 text-sm text-neutral-600">About {gnot(Math.floor(((l.quote - l.paid) * myPledge) / l.raised))} of the unspent money is yours.</p>
           <div className="mt-3">{B("Claim my share", "ClaimAbortRefund", [id])}</div>
         </Card>
       )}
@@ -324,13 +324,13 @@ function Actions({
             <div className="mt-3">{B(l.status === "failed" ? "Collect rounding dust" : "Take back my bonus", "ReclaimBonus", [id], 0, "secondary")}</div>
           )}
           {l.status === "funded" && !l.pendingVendor && (
-            <div className="mt-4 border-t border-slate-100 pt-4">
-              <p className="text-sm text-slate-600">Change the vendor. Payouts freeze for 72 hours and pledgers can veto.</p>
+            <div className="mt-4 border-t border-neutral-100 pt-4">
+              <p className="text-sm text-neutral-600">Change the vendor. Payouts freeze for 72 hours and pledgers can veto.</p>
               <input className="input mt-3 font-mono" placeholder="New vendor g1…" value={newVendor} onChange={(e) => setNewVendor(e.target.value)} />
               <div className="mt-3">{B("Propose new vendor", "ProposeVendorChange", [id, newVendor.trim()], 0, "secondary")}</div>
             </div>
           )}
-          {l.bonusReclaimed && <p className="mt-2 text-sm text-slate-500">Bonus already settled.</p>}
+          {l.bonusReclaimed && <p className="mt-2 text-sm text-neutral-500">Bonus already settled.</p>}
         </Card>
       )}
 
@@ -359,17 +359,17 @@ function VoteCard({
   return (
     <Card className="border-emerald-200">
       <p className="font-semibold">Vote on stage {l.next + 1}</p>
-      <p className="mt-1 text-sm text-slate-600">Read the terms. Your vote is only valid for exactly these terms.</p>
-      <dl className="mt-4 space-y-2 rounded-xl bg-slate-50 p-4 text-sm">
-        <div className="flex justify-between gap-3"><dt className="text-slate-500">Pay to</dt><dd><Addr a={m.payee} /></dd></div>
-        <div className="flex justify-between gap-3"><dt className="text-slate-500">Amount</dt><dd className="text-right"><Money u={m.amount} /></dd></div>
-        <div className="flex justify-between gap-3"><dt className="text-slate-500">Invoice</dt><dd className="font-medium">{m.ref}</dd></div>
-        <div className="flex justify-between gap-3"><dt className="text-slate-500">Stage cap</dt><dd>{gnot(m.cap)}</dd></div>
+      <p className="mt-1 text-sm text-neutral-600">Read the terms. Your vote is only valid for exactly these terms.</p>
+      <dl className="mt-4 space-y-2 rounded-xl bg-neutral-50 p-4 text-sm">
+        <div className="flex justify-between gap-3"><dt className="text-neutral-500">Pay to</dt><dd><Addr a={m.payee} /></dd></div>
+        <div className="flex justify-between gap-3"><dt className="text-neutral-500">Amount</dt><dd className="text-right"><Money u={m.amount} /></dd></div>
+        <div className="flex justify-between gap-3"><dt className="text-neutral-500">Invoice</dt><dd className="font-medium">{m.ref}</dd></div>
+        <div className="flex justify-between gap-3"><dt className="text-neutral-500">Stage cap</dt><dd>{gnot(m.cap)}</dd></div>
       </dl>
       <ul className="mt-3 space-y-1 text-sm">
         <li className={payeeOk ? "text-emerald-700" : "text-rose-700"}>{payeeOk ? "✓" : "✗"} Payee is the approved vendor</li>
         <li className={m.amount <= m.cap ? "text-emerald-700" : "text-rose-700"}>{m.amount <= m.cap ? "✓" : "✗"} Amount is within this stage&apos;s cap</li>
-        <li className={match ? "text-emerald-700" : "text-slate-500"}>
+        <li className={match ? "text-emerald-700" : "text-neutral-500"}>
           {local === null ? "… Checking fingerprint" : match ? "✓ Fingerprint recomputed in your browser matches the chain" : "✗ Fingerprint does not match: do not vote"}
         </li>
       </ul>
@@ -387,7 +387,7 @@ function VoteCard({
           </Button>
         </div>
       ) : (
-        <p className="mt-4 text-sm text-slate-500">{me ? "Only pledgers can vote." : "Connect to vote."} Votes are weighted by how much each person pledged.</p>
+        <p className="mt-4 text-sm text-neutral-500">{me ? "Only pledgers can vote." : "Connect to vote."} Votes are weighted by how much each person pledged.</p>
       )}
     </Card>
   );

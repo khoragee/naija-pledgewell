@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Button, Card, Money, Proof, Spinner } from "@/components/ui";
 import { useApp } from "@/components/providers";
+import { PageHeader } from "@/components/magic";
 import { useTx } from "@/lib/useTx";
 import { MIN_BONUS_PERCENT, REALM_PATH } from "@/lib/config";
 import { gnot, toUgnot } from "@/lib/format";
@@ -59,13 +60,11 @@ export default function CreatePage() {
   }
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 lg:grid-cols-[1fr_380px]">
+    <>
+    <PageHeader eyebrow="Organisers" title="Start a levy" lead="You lock a small bonus as your promise. If the levy fails, that bonus goes to the people who trusted you." />
+    <div className="container-page grid gap-8 py-10 lg:grid-cols-[1fr_380px]">
       <div>
-        <h1 className="text-3xl font-semibold tracking-tight">Start a levy</h1>
-        <p className="mt-2 text-slate-600">
-          You lock a small bonus as your promise. If the levy fails, that bonus goes to the people who trusted you.
-        </p>
-        <Card className="mt-8 space-y-6">
+        <Card className="space-y-6">
           <Field label="What is the money for?" hint="Residents see this first.">
             <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} />
           </Field>
@@ -87,7 +86,7 @@ export default function CreatePage() {
                   key={p.v}
                   type="button"
                   onClick={() => setSplit(p.v)}
-                  className={`rounded-lg px-3 py-1.5 text-sm ring-1 ${split === p.v ? "bg-emerald-50 text-emerald-800 ring-emerald-300" : "ring-slate-200 hover:bg-slate-50"}`}
+                  className={`rounded-lg px-3 py-1.5 text-sm ring-1 ${split === p.v ? "bg-emerald-50 text-emerald-800 ring-emerald-300" : "ring-neutral-200 hover:bg-neutral-50"}`}
                 >
                   {p.label}
                 </button>
@@ -108,9 +107,9 @@ export default function CreatePage() {
           </Button>
         </Card>
       </div>
-      <aside className="space-y-5 lg:pt-20">
+      <aside className="space-y-5">
         <Card>
-          <p className="text-sm font-semibold text-slate-900">Summary</p>
+          <p className="text-sm font-semibold text-neutral-900">Summary</p>
           <dl className="mt-4 space-y-3 text-sm">
             <Row k="Goal"><Money u={quoteU} /></Row>
             <Row k="Your bonus"><Money u={bonusU} /></Row>
@@ -121,9 +120,9 @@ export default function CreatePage() {
             </Row>
           </dl>
         </Card>
-        <Card className="bg-slate-50">
-          <p className="text-sm font-semibold text-slate-900">If it fails</p>
-          <p className="mt-2 text-sm text-slate-600">
+        <Card className="bg-neutral-50">
+          <p className="text-sm font-semibold text-neutral-900">If it fails</p>
+          <p className="mt-2 text-sm text-neutral-600">
             Say 10 residents pledge {gnot(quoteU / 2)} in total and time runs out. They get it all back, and share your {gnot(bonusU)} bonus in
             proportion to what they pledged.
           </p>
@@ -133,15 +132,16 @@ export default function CreatePage() {
         </Proof>
       </aside>
     </div>
+    </>
   );
 }
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="text-sm font-medium text-slate-900">{label}</span>
+      <span className="text-sm font-medium text-neutral-900">{label}</span>
       <div className="mt-2">{children}</div>
-      {hint && <span className="mt-1.5 block text-xs text-slate-500">{hint}</span>}
+      {hint && <span className="mt-1.5 block text-xs text-neutral-500">{hint}</span>}
     </label>
   );
 }
@@ -149,7 +149,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 function Row({ k, children }: { k: string; children: React.ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-4">
-      <dt className="text-slate-500">{k}</dt>
+      <dt className="text-neutral-500">{k}</dt>
       <dd>{children}</dd>
     </div>
   );

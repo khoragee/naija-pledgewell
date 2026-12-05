@@ -8,6 +8,7 @@ import { callRealm } from "@/lib/adena";
 import { termsHash } from "@/lib/terms";
 import { Addr, Button, Card, Proof, Spinner } from "@/components/ui";
 import { gnot } from "@/lib/format";
+import { PageHeader } from "@/components/magic";
 import { UGNOT } from "@/lib/config";
 import type { LevyDetail } from "@/lib/types";
 
@@ -133,14 +134,14 @@ export default function Playground() {
   }, [list, levyId]);
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-12">
-      <h1 className="text-3xl font-semibold tracking-tight">Attack playground</h1>
-      <p className="mt-2 max-w-3xl text-slate-600">
-        Try to steal from a live levy. Each button sends a real transaction from your wallet to the Onyx testnet. The contract refuses it and
-        writes the attempt to the levy&apos;s public log, where anyone can see it.
-      </p>
-
-      <div className="mt-8 flex flex-wrap items-center gap-3">
+    <>
+    <PageHeader
+      eyebrow="Prove it"
+      title="Attack playground"
+      lead="Try to steal from a live levy. Each button sends a real transaction to the Onyx testnet. The contract refuses it and writes the attempt to the levy's public log."
+    />
+    <div className="container-page py-10">
+      <div className="flex flex-wrap items-center gap-3">
         <span className="text-sm font-medium">Target levy</span>
         <select
           className="input w-auto min-w-64"
@@ -152,7 +153,7 @@ export default function Playground() {
           ))}
         </select>
         {!address && <Button onClick={connectWallet}>Connect Adena</Button>}
-        {list?.length === 0 && <span className="text-sm text-slate-500">No levies yet. <Link className="text-emerald-700" href="/create">Create one first.</Link></span>}
+        {list?.length === 0 && <span className="text-sm text-neutral-500">No levies yet. <Link className="text-emerald-700" href="/create">Create one first.</Link></span>}
       </div>
 
       {levyId !== null && (
@@ -200,7 +201,7 @@ export default function Playground() {
 
       <Card className="mt-10">
         <p className="font-semibold">Results this session</p>
-        {results.length === 0 && <p className="mt-2 text-sm text-slate-500">Run an attack to see the chain&apos;s answer here.</p>}
+        {results.length === 0 && <p className="mt-2 text-sm text-neutral-500">Run an attack to see the chain&apos;s answer here.</p>}
         <ul className="mt-4 space-y-3">
           {results.map((r, i) => (
             <li key={i} className={`rounded-xl border p-4 text-sm ${r.outcome === "unexpected" ? "border-amber-200 bg-amber-50" : "border-emerald-200 bg-emerald-50/60"}`}>
@@ -210,13 +211,14 @@ export default function Playground() {
                   {r.outcome === "refused" ? "Refused and logged on chain" : r.outcome === "reverted" ? "Rejected by the chain, no money moved" : "Check"}
                 </span>
               </div>
-              <p className="mt-1 font-mono text-xs text-slate-700">{r.reason}</p>
-              {r.hash && <p className="mt-1 break-all font-mono text-[11px] text-slate-500">tx {r.hash}</p>}
+              <p className="mt-1 font-mono text-xs text-neutral-700">{r.reason}</p>
+              {r.hash && <p className="mt-1 break-all font-mono text-[11px] text-neutral-500">tx {r.hash}</p>}
             </li>
           ))}
         </ul>
       </Card>
     </div>
+    </>
   );
 }
 
@@ -228,11 +230,11 @@ function Target({
 }) {
   const { data: l, reload } = useLevy(id);
   const refused = useMemo(() => l?.log.filter((e) => e.action.startsWith("REFUSED")).length ?? 0, [l]);
-  if (!l) return <div className="mt-6 h-40 animate-pulse rounded-2xl bg-slate-100" />;
+  if (!l) return <div className="mt-6 h-40 animate-pulse rounded-2xl bg-neutral-100" />;
   const role = me === l.organiser ? "organiser" : me === l.vendor ? "vendor" : pledged(l, me) ? "pledger" : me ? "outsider" : "not connected";
   return (
     <>
-      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm text-slate-600">
+      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm text-neutral-600">
         <span>Status: <b>{l.status}</b></span>
         <span>Raised {gnot(l.raised)} of {gnot(l.quote)}</span>
         <Addr a={l.vendor} label="Vendor" />
@@ -247,15 +249,15 @@ function Target({
             <Card key={a.key} className="flex flex-col">
               <div className="flex items-start justify-between gap-3">
                 <p className="font-semibold">{a.title}</p>
-                <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600">{a.check}</span>
+                <span className="rounded bg-neutral-100 px-2 py-0.5 font-mono text-[11px] text-neutral-600">{a.check}</span>
               </div>
-              <p className="mt-2 flex-1 text-sm text-slate-600">{a.story}</p>
-              <p className="mt-3 text-xs text-slate-500">Who can try: {a.who}</p>
+              <p className="mt-2 flex-1 text-sm text-neutral-600">{a.story}</p>
+              <p className="mt-3 text-xs text-neutral-500">Who can try: {a.who}</p>
               <div className="mt-4 flex items-center gap-3">
                 <Button variant="danger" disabled={!!why || !!running} onClick={() => onRun(a, l, reload)}>
                   {running === a.key ? <><Spinner /> Attacking…</> : "Run attack"}
                 </Button>
-                {why && <span className="text-xs text-slate-500">{why}</span>}
+                {why && <span className="text-xs text-neutral-500">{why}</span>}
               </div>
             </Card>
           );

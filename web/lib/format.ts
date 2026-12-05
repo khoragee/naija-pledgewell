@@ -41,7 +41,7 @@ export const statusLabel: Record<string, { text: string; cls: string }> = {
   funded: { text: "Funded · paying vendor", cls: "bg-emerald-50 text-emerald-700 ring-emerald-200" },
   failed: { text: "Missed goal · refunds open", cls: "bg-amber-50 text-amber-700 ring-amber-200" },
   aborted: { text: "Stopped by pledgers", cls: "bg-rose-50 text-rose-700 ring-rose-200" },
-  complete: { text: "Completed", cls: "bg-slate-100 text-slate-700 ring-slate-200" },
+  complete: { text: "Completed", cls: "bg-neutral-100 text-neutral-700 ring-neutral-200" },
 };
 
 // Plain-English labels for the realm's log actions.
