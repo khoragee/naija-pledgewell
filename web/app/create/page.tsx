@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/magic";
 import { useTx } from "@/lib/useTx";
 import { MIN_BONUS_PERCENT, REALM_PATH } from "@/lib/config";
 import { gnot, toUgnot } from "@/lib/format";
+import { CategoryIcon, categories, categoryOf, categoryStyle } from "@/lib/categories";
 
 const presets = [
   { label: "40 / 30 / 30", v: "40,30,30" },
@@ -27,6 +28,7 @@ export default function CreatePage() {
   const [split, setSplit] = useState("40,30,30");
   const [bonus, setBonus] = useState("");
 
+  const cat = categoryOf(title);
   const quoteU = toUgnot(quote);
   const minBonusU = Math.ceil((quoteU * MIN_BONUS_PERCENT) / 100);
   const bonusU = bonus ? toUgnot(bonus) : minBonusU;
@@ -65,6 +67,24 @@ export default function CreatePage() {
     <div className="container-page grid gap-8 py-10 lg:grid-cols-[1fr_380px]">
       <div>
         <Card className="space-y-6">
+          <div>
+            <span className="text-sm font-medium text-neutral-900">What kind of fix?</span>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {categories.map((c) => (
+                <button
+                  key={c.key}
+                  type="button"
+                  onClick={() => setTitle(c.example)}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm ring-1 transition ${cat.key === c.key ? categoryStyle[c.key] : "ring-neutral-200 hover:bg-neutral-50"}`}
+                >
+                  <CategoryIcon k={c.key} /> {c.label}
+                </button>
+              ))}
+            </div>
+            <span className="mt-1.5 block text-xs text-neutral-500">
+              {cat.key === "other" ? "Any shared fix works. The same safety checks protect every levy." : cat.blurb}
+            </span>
+          </div>
           <Field label="What is the money for?" hint="Residents see this first.">
             <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} />
           </Field>

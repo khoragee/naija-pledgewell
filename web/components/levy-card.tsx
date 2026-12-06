@@ -4,16 +4,23 @@ import Link from "next/link";
 import type { LevySummary } from "@/lib/types";
 import { gnot, naira, timeLeft } from "@/lib/format";
 import { Progress, Status } from "./ui";
+import { CategoryIcon, categoryOf, categoryStyle } from "@/lib/categories";
 
 export function LevyCard({ l }: { l: LevySummary }) {
   const pct = l.quote > 0 ? Math.round((l.raised / l.quote) * 100) : 0;
+  const cat = categoryOf(l.title);
   return (
     <Link
       href={`/levies/${l.id}`}
       className="group flex flex-col gap-4 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm transition hover:border-emerald-300 hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-3">
-        <h3 className="font-semibold leading-snug text-neutral-900 group-hover:text-emerald-800">{l.title}</h3>
+        <div>
+          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ${categoryStyle[cat.key]}`}>
+            <CategoryIcon k={cat.key} className="h-3 w-3" /> {cat.label}
+          </span>
+          <h3 className="mt-2 font-semibold leading-snug text-neutral-900 group-hover:text-emerald-800">{l.title}</h3>
+        </div>
         <Status s={l.status} />
       </div>
       <div>

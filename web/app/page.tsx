@@ -4,6 +4,7 @@ import Link from "next/link";
 import { checks, faqs, fixes, pains, steps } from "@/lib/content";
 import { useLevies } from "@/lib/useLevies";
 import { LevyCard } from "@/components/levy-card";
+import { CategoryIcon, categories, categoryStyle } from "@/lib/categories";
 import { REALM_PATH, REALM_URL, UGNOT } from "@/lib/config";
 import { Proof } from "@/components/ui";
 import { BentoCard, BorderBeam, DotPattern, Marquee, NumberTicker, Section, SectionHead, ShimmerButton, ShinyBadge, cn } from "@/components/magic";
@@ -196,6 +197,59 @@ hash_n = sha256(hash_{n-1} + entry)`}
           ))}
         </div>
         <p className="mt-8 text-center text-sm text-neutral-500">Not even the organiser or the people who built this app can move it any other way.</p>
+      </Section>
+
+      {/* Any shared fix */}
+      <Section id="any-fix">
+        <SectionHead
+          eyebrow="Beyond transformers"
+          title="Works for any fix a community pays for"
+          lead="Same contract, same seven checks. A transformer is just the first example."
+        />
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {categories.map((c) => (
+            <div
+              key={c.key}
+              className={cn(
+                "relative overflow-hidden rounded-2xl border bg-white p-5",
+                c.key === "access" ? "border-violet-300 shadow-[0_10px_40px_-15px_rgba(124,58,237,0.35)] lg:-translate-y-2" : "border-neutral-200",
+              )}
+            >
+              {c.key === "access" && <BorderBeam size={160} duration={9} />}
+              <span className={cn("inline-grid h-9 w-9 place-items-center rounded-xl ring-1", categoryStyle[c.key])}>
+                <CategoryIcon k={c.key} className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 font-semibold text-neutral-950">{c.label}</h3>
+              <p className="mt-1.5 text-sm leading-6 text-neutral-600">{c.blurb}</p>
+              <p className="mt-3 text-xs text-neutral-400">e.g. {c.example}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-violet-200 bg-violet-50/60 p-6 text-center">
+          <p className="text-sm font-semibold text-violet-900">Access for disabled residents</p>
+          <p className="mt-2 text-sm leading-6 text-violet-900/80">
+            A ramp at the clinic or a rail at the market is a shared fix like any other. Residents and donors pledge, the builder is paid in stages,
+            and nobody can pocket the money in between.
+          </p>
+        </div>
+      </Section>
+
+      {/* What's next */}
+      <Section className="bg-neutral-50/70">
+        <SectionHead eyebrow="What's next" title="From one street to every shared fix" />
+        <div className="relative mx-auto mt-12 grid max-w-5xl gap-4 md:grid-cols-3">
+          {[
+            { n: "Now", t: "Levies on Gno.land", b: "Power, water, roads, security and accessibility levies, live on the Onyx testnet." },
+            { n: "Next", t: "Donor and NGO mode", b: "Outside donors pledge into a community levy and get the same refunds, votes and checks as residents." },
+            { n: "Later", t: "Report → fund → build", b: "A public map where residents flag a missing ramp or broken pump, and turn it into a levy in one tap." },
+          ].map((x) => (
+            <div key={x.n} className="rounded-2xl border border-neutral-200 bg-white p-6">
+              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-700">{x.n}</span>
+              <h3 className="mt-3 font-semibold text-neutral-950">{x.t}</h3>
+              <p className="mt-2 text-sm leading-6 text-neutral-600">{x.b}</p>
+            </div>
+          ))}
+        </div>
       </Section>
 
       {/* Live levies */}

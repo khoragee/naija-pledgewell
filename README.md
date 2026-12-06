@@ -113,6 +113,26 @@ npm run dev   # http://localhost:3000
 
 Install [Adena](https://adena.app), switch to the Onyx testnet and get test GNOT from [faucet.gno.land](https://faucet.gno.land). ₦ amounts are an estimate (1 GNOT ≈ ₦83, from ~$0.06 × ₦1,380), and testnet GNOT has no value.
 
+## Works for any shared fix
+
+The realm doesn't care what the money is for. The same contract and the same 7 checks run every levy; the app tags each one by its title.
+
+| Category | Example |
+|---|---|
+| Power | New transformer for Ekpan Close |
+| Water | Borehole and tank for Okumagba Layout |
+| Roads | Fix the drainage on Airport Road junction |
+| **Accessibility** | **Wheelchair ramp for Ekpan Health Centre** |
+| Security | Solar street lights for Jakpa Road |
+
+Access for disabled residents is a shared fix like any other: a ramp at the clinic or a rail at the market. Residents and donors pledge, the builder is paid in stages, and nobody can pocket the money in between.
+
+## What's next
+
+1. **Now:** power, water, roads, security and accessibility levies, live on the Onyx testnet.
+2. **Next:** donor and NGO mode. Outside donors pledge into a community levy and get the same refunds, votes and checks as residents.
+3. **Later:** report → fund → build. A public map where residents flag a missing ramp or a broken pump and turn it into a levy in one tap.
+
 ## What it can't guarantee
 
 - It can't see whether the transformer was physically installed. Pledgers' votes are the check, so vote after you've seen the work.
