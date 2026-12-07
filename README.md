@@ -33,6 +33,18 @@ Deploy transactions on `onyx-1`: package `pgdHhYZKZTymwIdayD7djmtIO95h9rzxH1D5yf
 | ![Attack playground](docs/screenshots/05-attack-playground.jpg) | ![Start a levy](docs/screenshots/06-start-a-levy.jpg) |
 | Attack playground | Start a levy, with the organiser's bonus |
 
+## Live now: levy #2, open to anyone
+
+**"Wheelchair ramp for Ekpan Health Centre"**: 2 GNOT goal, 0.2 GNOT organiser bonus, paid in two 50% stages. Pledging closes **17 Dec 2026, 18:27 Lagos (17:27 UTC)**.
+
+Pledge 0.1 test GNOT from Adena on Onyx: **[naijapledgewell.vercel.app/levies/2](https://naijapledgewell.vercel.app/levies/2)** (test GNOT from [faucet.gno.land](https://faucet.gno.land)).
+If the goal isn't reached, every pledger gets their GNOT back plus a share of the bonus, enforced by the realm.
+
+| Step | Block | Tx hash |
+|---|---|---|
+| Levy created | 1693975 | `23785476f3246863ed0ec13e0abfdbaa020f61391cbc91faea8a1fd785714e9e` |
+| First pledge (0.1 GNOT) | 1694015 | `8475318178f1d13a684e92b07d7ab5c0cfcc4341d071f846673d8b53112f6f20` |
+
 ## Proof: a real levy on Onyx
 
 Levy #1, "New transformer for Ekpan Close" (10 GNOT goal, 0.5 GNOT bonus, two pledgers at 5 GNOT each, vendor paid stage 1), run with three wallets: organiser, resident and vendor. Every attack below was sent as a real transaction and refused by the realm:
