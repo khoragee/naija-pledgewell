@@ -36,6 +36,8 @@ Deploy transactions on `onyx-1`: package `pgdHhYZKZTymwIdayD7djmtIO95h9rzxH1D5yf
 | Decision log re-verified in the browser | A vote on tampered terms, refused on chain |
 | ![Attack playground](docs/screenshots/05-attack-playground.jpg) | ![Start a levy](docs/screenshots/06-start-a-levy.jpg) |
 | Attack playground | Start a levy, with the organiser's bonus |
+| ![Live levy #2 with onboarding steps](docs/screenshots/07-live-levy-2.jpg) | ![Works for any shared fix](docs/screenshots/08-any-shared-fix.jpg) |
+| Live levy #2: anyone can pledge, with Adena and faucet steps built in | Power, water, roads, accessibility, security: same contract |
 
 ## Try it in 3 minutes (free, testnet)
 
