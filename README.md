@@ -37,6 +37,14 @@ Deploy transactions on `onyx-1`: package `pgdHhYZKZTymwIdayD7djmtIO95h9rzxH1D5yf
 | ![Attack playground](docs/screenshots/05-attack-playground.jpg) | ![Start a levy](docs/screenshots/06-start-a-levy.jpg) |
 | Attack playground | Start a levy, with the organiser's bonus |
 
+## Try it in 3 minutes (free, testnet)
+
+1. **Get the wallet.** Install [Adena](https://adena.app) for Chrome or Brave. Create a wallet and write the recovery phrase on paper. Never share it.
+2. **Get test GNOT.** Copy your `g1…` address from Adena, open [faucet.gno.land](https://faucet.gno.land), pick **Onyx** and request tokens. About 1 GNOT is plenty.
+3. **Pledge.** Open [levy #2](https://naijapledgewell.vercel.app/levies/2), click **Connect Adena** (the app switches your wallet to Onyx), enter `0.1` and click **Pledge**. Your pledge shows in the public log within seconds.
+
+Then try to break it: the [attack playground](https://naijapledgewell.vercel.app/playground) fires real attacks at the realm and shows each one refused.
+
 ## Live now: levy #2, open to anyone
 
 **"Wheelchair ramp for Ekpan Health Centre"**: 2 GNOT goal, 0.2 GNOT organiser bonus, paid in two 50% stages. Pledging closes **17 Dec 2026, 18:27 Lagos (17:27 UTC)**.

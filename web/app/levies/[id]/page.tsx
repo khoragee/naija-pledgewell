@@ -235,6 +235,24 @@ function Actions({
         <p className="font-semibold">Take part</p>
         <p className="mt-1 text-sm text-neutral-600">Connect your Adena wallet (Onyx testnet) to pledge, vote or claim.</p>
         <Button className="mt-4 w-full" onClick={connectWallet}>Connect Adena</Button>
+        <div className="mt-5 border-t border-neutral-100 pt-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500">New here? 3 steps, all free</p>
+          <ol className="mt-3 space-y-3 text-sm text-neutral-700">
+            <li className="flex gap-3">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-50 text-xs font-semibold text-brand-700">1</span>
+              <span>Install the <a className="font-medium text-brand-700 underline underline-offset-2" href="https://adena.app" target="_blank" rel="noreferrer">Adena wallet</a> (Chrome or Brave), create a wallet and write your recovery phrase on paper.</span>
+            </li>
+            <li className="flex gap-3">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-50 text-xs font-semibold text-brand-700">2</span>
+              <span>Copy your <span className="font-mono text-xs">g1…</span> address and get free test GNOT from the <a className="font-medium text-brand-700 underline underline-offset-2" href="https://faucet.gno.land" target="_blank" rel="noreferrer">faucet</a> (pick Onyx).</span>
+            </li>
+            <li className="flex gap-3">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-50 text-xs font-semibold text-brand-700">3</span>
+              <span>Refresh this page and click <b>Connect Adena</b>. We switch your wallet to Onyx for you.</span>
+            </li>
+          </ol>
+          <p className="mt-3 text-xs text-neutral-500">Testnet only: these tokens have no real value.</p>
+        </div>
       </Card>
     );
   }
