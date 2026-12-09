@@ -178,7 +178,7 @@ function Log({ l }: { l: LevyDetail }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-sm font-semibold text-neutral-900">Decision log</p>
-          <p className="text-xs text-neutral-500">{l.log.length} entries · {refused} blocked attempt{refused === 1 ? "" : "s"} · append-only, hash-chained</p>
+          <p className="text-xs text-neutral-500">{l.log.length} entries · {refused} blocked attempt{refused === 1 ? "" : "s"} · append-only, hash-chained · every entry has a public receipt</p>
         </div>
         <Button variant="secondary" onClick={async () => setCheck(await verifyLog(l.log, l.logHead))}>
           Verify log in my browser
@@ -201,7 +201,10 @@ function Log({ l }: { l: LevyDetail }) {
                 <span className="text-xs text-neutral-500">#{e.n} · {when(e.time)}</span>
               </div>
               <p className={`mt-1 ${bad ? "text-rose-800" : "text-neutral-600"}`}>{e.detail}</p>
-              <div className="mt-1 text-xs"><Addr a={e.actor} label="by" /></div>
+              <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <Addr a={e.actor} label="by" />
+                <Link href={`/levies/${l.id}/receipt/${e.n}`} className="font-medium text-emerald-700 hover:underline">Receipt →</Link>
+              </div>
               {proof && <p className="mt-1 break-all font-mono text-[11px] text-neutral-400">{e.action} · hash {e.hash}</p>}
             </li>
           );

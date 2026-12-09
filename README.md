@@ -39,6 +39,18 @@ Deploy transactions on `onyx-1`: package `pgdHhYZKZTymwIdayD7djmtIO95h9rzxH1D5yf
 | ![Live levy #2 with onboarding steps](docs/screenshots/07-live-levy-2.jpg) | ![Works for any shared fix](docs/screenshots/08-any-shared-fix.jpg) |
 | Live levy #2: anyone can pledge, with Adena and faucet steps built in | Power, water, roads, accessibility, security: same contract |
 
+## Every decision has a public receipt
+
+Open any entry in a levy's decision log and you get a shareable receipt page, e.g. [levy #1, receipt #5](https://naijapledgewell.vercel.app/levies/1/receipt/5) (a refused fake invoice). Each receipt shows three things:
+
+1. **The transaction that wrote it:** the function called, its arguments, the block, the tx hash, and a link to the raw transaction straight from the Onyx node.
+2. **Its place in the hash chain:** the previous hash and the entry, re-hashed in your browser on the spot.
+3. **The rules it ran under:** a link to the realm's source, which Gno.land stores on chain for anyone to read.
+
+Refused attempts get receipts too. No money moves, but the attempt stays on the record.
+
+![Receipt page](docs/screenshots/09-receipt.jpg)
+
 ## Try it in 3 minutes (free, testnet)
 
 1. **Get the wallet.** Install [Adena](https://adena.app) for Chrome or Brave. Create a wallet and write the recovery phrase on paper. Never share it.
