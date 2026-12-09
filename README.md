@@ -2,6 +2,10 @@
 
 **Community levies that can't vanish.** Built on Gno.land for the Gnome Tavern hackathon.
 
+[![Watch the 2:38 demo](docs/screenshots/00-video.jpg)](https://youtu.be/zgqSpDdFWgg)
+
+▶ **[Watch the 2:38 demo](https://youtu.be/zgqSpDdFWgg)** · **[Try the app](https://naijapledgewell.vercel.app)** · **[Pledge to live levy #2](https://naijapledgewell.vercel.app/levies/2)**
+
 Across Nigerian estates and streets, residents pool money for a transformer, a borehole or a road. It usually depends on one trusted person holding the money. When that trust breaks, the money is gone, the project stalls, or the "vendor" turns out to be someone's cousin. Nobody can audit it.
 
 Pledgewell puts the levy in a Gno realm that nobody controls:
@@ -18,7 +22,7 @@ Pledgewell puts the levy in a Gno realm that nobody controls:
 | Levy realm | [`gno.land/r/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/levy/v1`](https://onyx.testnets.gno.land/r/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/levy/v1) |
 | Assurance engine package | [`gno.land/p/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/assurance/v0`](https://onyx.testnets.gno.land/p/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/assurance/v0) |
 | Web app | [naijapledgewell.vercel.app](https://naijapledgewell.vercel.app) |
-| Demo video | _link coming (YouTube)_ |
+| Demo video (2:38) | [youtu.be/zgqSpDdFWgg](https://youtu.be/zgqSpDdFWgg) |
 
 Deploy transactions on `onyx-1`: package `pgdHhYZKZTymwIdayD7djmtIO95h9rzxH1D5yfUr+3Q=`, realm v1 `p+ZtbL04bXNW3IYmjZ8DqAmYoleEZR8VUv/wIsZD/hk=`. (`levy/v0` is the same realm without the JSON read API; the app uses v1.)
 
