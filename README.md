@@ -171,6 +171,14 @@ Access for disabled residents is a shared fix like any other: a ramp at the clin
 2. **Next:** donor and NGO mode. Outside donors pledge into a community levy and get the same refunds, votes and checks as residents.
 3. **Later:** report → fund → build. A public map where residents flag a missing ramp or a broken pump and turn it into a levy in one tap.
 
+## Known issue
+
+**The log's text misprints amounts with a zero right after the decimal point.** Levy #3's first entry reads "bonus 0.5 GNOT" when the bonus is 0.05 GNOT.
+
+- **Cause:** `gnot()` in `levy.gno` pads the fraction with `ufmt.Sprintf("%06d", …)`, and Gno's `ufmt` ignores zero-padding, so 50,000 ugnot becomes "5" after the decimal point. We confirmed this with a one-line test.
+- **Effect:** text only. Amounts are stored and paid in ugnot integers, so refunds, bonus shares and payouts are correct. The app reads those integers, not the text. 0.1, 0.5, 1 and 5 GNOT print correctly.
+- **Fix:** pad by hand instead of with `%06d`, in the next realm version. The deployed v1 is left unchanged: its log entries are sealed in the hash chain, and redeploying would split the live levies across two versions.
+
 ## What it can't guarantee
 
 - It can't see whether the transformer was physically installed. Pledgers' votes are the check, so vote after you've seen the work.
