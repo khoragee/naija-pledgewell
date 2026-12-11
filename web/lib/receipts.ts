@@ -26,7 +26,7 @@ async function realmTxs(): Promise<Tx[]> {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ query }),
-    next: { revalidate: 15 },
+    cache: "no-store",
   });
   const j = await r.json();
   if (j.errors) throw new Error(j.errors[0]?.message || "indexer error");

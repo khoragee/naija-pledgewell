@@ -4,7 +4,7 @@
 
 [![Watch the 2:38 demo](docs/screenshots/00-video.jpg)](https://youtu.be/zgqSpDdFWgg)
 
-▶ **[Watch the 2:38 demo](https://youtu.be/zgqSpDdFWgg)** · **[Try the app](https://naijapledgewell.vercel.app)** · **[Pledge to live levy #2](https://naijapledgewell.vercel.app/levies/2)**
+▶ **[Watch the 2:38 demo](https://youtu.be/zgqSpDdFWgg)** · **[Try the app](https://naijapledgewell.vercel.app)** · **[Pledge to live levy #2](https://naijapledgewell.vercel.app/levies/2)** · **[DoraHacks submission](https://dorahacks.io/build/54184d)**
 
 Across Nigerian estates and streets, residents pool money for a transformer, a borehole or a road. It usually depends on one trusted person holding the money. When that trust breaks, the money is gone, the project stalls, or the "vendor" turns out to be someone's cousin. Nobody can audit it.
 
@@ -38,6 +38,19 @@ Deploy transactions on `onyx-1`: package `pgdHhYZKZTymwIdayD7djmtIO95h9rzxH1D5yf
 | Attack playground | Start a levy, with the organiser's bonus |
 | ![Live levy #2 with onboarding steps](docs/screenshots/07-live-levy-2.jpg) | ![Works for any shared fix](docs/screenshots/08-any-shared-fix.jpg) |
 | Live levy #2: anyone can pledge, with Adena and faucet steps built in | Power, water, roads, accessibility, security: same contract |
+
+## Levy #3: missed goal, refunded with bonus
+
+**"Solar street lights for Jakpa Road"**: 1 GNOT goal, 0.05 GNOT organiser bonus, a 1-hour pledging window. It received 0.1 GNOT and missed the goal on purpose to show the failure path end to end.
+
+| # | Step | Block | Tx hash | Receipt |
+|---|---|---|---|---|
+| 1 | Levy created, 0.05 GNOT bonus locked | 1761478 | `03fad541eeda8dbbdcde57e4249bb68a67bf77fda2346f4b556dc71720184a1e` | [receipt](https://naijapledgewell.vercel.app/levies/3/receipt/1) |
+| 2 | Resident pledged 0.1 GNOT | 1761509 | `6f74fd9615a82bcb62982674a25471b2406af01fee8a1ed6d5415813311035b4` | [receipt](https://naijapledgewell.vercel.app/levies/3/receipt/2) |
+| 3 | Deadline passed, so the resident **claimed 0.15 GNOT: the full pledge plus the whole bonus** | 1781983 | `25411cd889c05ca30150195958d4e343be74e23071ad04e28b08fd2acc75fcf4` | [receipt](https://naijapledgewell.vercel.app/levies/3/receipt/3) |
+| 4 | Organiser reclaimed the bonus remainder: 0 GNOT | 1782004 | `81d415888e3f740672af57a59489d915424962d58a64501629f76a4a2bb72590` | [receipt](https://naijapledgewell.vercel.app/levies/3/receipt/4) |
+
+The organiser lost the bonus and the pledger came out ahead, exactly as a dominant assurance contract should. (The log text prints the bonus share as "0.5"; see Known issue.)
 
 ## Every decision has a public receipt
 
