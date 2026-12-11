@@ -634,7 +634,12 @@ func gnot(u int64) string {
 	if frac == 0 {
 		return strconv.FormatInt(whole, 10) + " GNOT"
 	}
-	f := strings.TrimRight(ufmt.Sprintf("%06d", frac), "0")
+	// ufmt ignores zero-padding ("%06d"), so pad by hand: 50000 -> "050000" -> "05".
+	f := strconv.FormatInt(frac, 10)
+	for len(f) < 6 {
+		f = "0" + f
+	}
+	f = strings.TrimRight(f, "0")
 	return strconv.FormatInt(whole, 10) + "." + f + " GNOT"
 }
 
