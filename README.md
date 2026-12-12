@@ -6,6 +6,8 @@
 
 ▶ **[Watch the 2:38 demo](https://youtu.be/zgqSpDdFWgg)** · **[Try the app](https://naijapledgewell.vercel.app)** · **[Pledge to live levy #2](https://naijapledgewell.vercel.app/levies/2)** · **[DoraHacks submission](https://dorahacks.io/build/54184d)**
 
+> **Now on Gno.land mainnet (gnoland-1).** App: [naijapledgewellmainnet.vercel.app](https://naijapledgewellmainnet.vercel.app) · Realm: [gno.land/r/g1ax0k…vpzf/levy/v1](https://gno.land/r/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/levy/v1) · The Onyx testnet app below keeps the full proof levies.
+
 Across Nigerian estates and streets, residents pool money for a transformer, a borehole or a road. It usually depends on one trusted person holding the money. When that trust breaks, the money is gone, the project stalls, or the "vendor" turns out to be someone's cousin. Nobody can audit it.
 
 Pledgewell puts the levy in a Gno realm that nobody controls:
@@ -63,6 +65,18 @@ Open any entry in a levy's decision log and you get a shareable receipt page, e.
 Refused attempts get receipts too. No money moves, but the attempt stays on the record.
 
 ![Receipt page](docs/screenshots/09-receipt.jpg)
+
+## Mainnet deployment (gnoland-1)
+
+Deployed on 12 Dec 2026 from the same deployer key as the Onyx testnet deployment.
+
+| Piece | Path | Block | Tx hash |
+|---|---|---|---|
+| Package | [`gno.land/p/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/assurance/v0`](https://gno.land/p/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/assurance/v0) | 2216418 | `srlJ+CtjWGikRgGDC9EjGm7JvY7QCEX16dVv9h9hCy0=` |
+| Realm | [`gno.land/r/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/levy/v1`](https://gno.land/r/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/levy/v1) | 2218562 | `3QJkq53GnCbDpbfrc09wB2E0tr6eNabfhgcvPPEONBE=` |
+
+- **Web app on mainnet:** [naijapledgewellmainnet.vercel.app](https://naijapledgewellmainnet.vercel.app). It is the same code as the testnet app, built with `NEXT_PUBLIC_NETWORK=mainnet`.
+- **Differences from the Onyx copy:** the mainnet realm includes the fix for the amount-text issue (see Known issue). Receipt pages on mainnet need a transaction indexer; until one is configured (`NEXT_PUBLIC_INDEXER_URL`), they show the hash-chain check and source link without the tx lookup.
 
 ## Try it in 3 minutes (free, testnet)
 
@@ -190,7 +204,7 @@ Access for disabled residents is a shared fix like any other: a ramp at the clin
 
 - **Cause:** `gnot()` in `levy.gno` pads the fraction with `ufmt.Sprintf("%06d", …)`, and Gno's `ufmt` ignores zero-padding, so 50,000 ugnot becomes "5" after the decimal point. We confirmed this with a one-line test.
 - **Effect:** text only. Amounts are stored and paid in ugnot integers, so refunds, bonus shares and payouts are correct. The app reads those integers, not the text. 0.1, 0.5, 1 and 5 GNOT print correctly.
-- **Fix:** pad by hand instead of with `%06d`, in the next realm version. The deployed v1 is left unchanged: its log entries are sealed in the hash chain, and redeploying would split the live levies across two versions.
+- **Fix:** padded by hand instead of with `%06d` (commit 72394fa, with a test). The fix is live on the **mainnet** realm. The Onyx v1 deployment is left unchanged: its log entries are sealed in the hash chain.
 
 ## What it can't guarantee
 
