@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { shortAddr } from "@/lib/format";
-import { GNOWEB } from "@/lib/config";
+import { GNOWEB, NETWORK_NAME } from "@/lib/config";
 import { useApp } from "./providers";
 import { cn } from "./magic";
 
@@ -130,7 +130,7 @@ function WalletMenu({ address, onDisconnect }: { address: string; onDisconnect: 
       {open && (
         <div className="absolute right-0 mt-2 w-72 overflow-hidden rounded-2xl border border-neutral-200 bg-white p-2 shadow-xl">
           <div className="rounded-xl bg-neutral-50 p-3">
-            <p className="text-xs font-medium text-neutral-500">Connected with Adena · Onyx testnet</p>
+            <p className="text-xs font-medium text-neutral-500">Connected with Adena · {NETWORK_NAME}</p>
             <p className="mt-1 break-all font-mono text-xs text-neutral-800">{address}</p>
           </div>
           <button

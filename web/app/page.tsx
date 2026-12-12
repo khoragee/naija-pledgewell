@@ -5,7 +5,7 @@ import { checks, faqs, fixes, pains, steps } from "@/lib/content";
 import { useLevies } from "@/lib/useLevies";
 import { LevyCard } from "@/components/levy-card";
 import { CategoryIcon, categories, categoryStyle } from "@/lib/categories";
-import { REALM_PATH, REALM_URL, UGNOT } from "@/lib/config";
+import { NETWORK_NAME, REALM_PATH, REALM_URL, UGNOT } from "@/lib/config";
 import { Proof } from "@/components/ui";
 import { BentoCard, BorderBeam, DotPattern, Marquee, NumberTicker, Section, SectionHead, ShimmerButton, ShinyBadge, cn } from "@/components/magic";
 
@@ -42,7 +42,7 @@ export default function Home() {
         <div className="container-page relative pb-20 pt-16 md:pb-28 md:pt-24">
           <div className="mx-auto max-w-3xl text-center">
             <div className="animate-fade-up">
-              <ShinyBadge href="/levies">Live on the Gno.land Onyx testnet</ShinyBadge>
+              <ShinyBadge href="/levies">{`Live on ${NETWORK_NAME === "Onyx testnet" ? "the Gno.land Onyx testnet" : "Gno.land mainnet"}`}</ShinyBadge>
             </div>
             <h1 className="mt-7 animate-fade-up text-5xl font-semibold leading-[1.05] tracking-tighter text-neutral-950 [animation-delay:80ms] md:text-7xl">
               Community levies that{" "}
@@ -239,7 +239,7 @@ hash_n = sha256(hash_{n-1} + entry)`}
         <SectionHead eyebrow="What's next" title="From one street to every shared fix" />
         <div className="relative mx-auto mt-12 grid max-w-5xl gap-4 md:grid-cols-3">
           {[
-            { n: "Now", t: "Levies on Gno.land", b: "Power, water, roads, security and accessibility levies, live on the Onyx testnet." },
+            { n: "Now", t: "Levies on Gno.land", b: "Power, water, roads, security and accessibility levies, live on Gno.land mainnet and the Onyx testnet." },
             { n: "Next", t: "Donor and NGO mode", b: "Outside donors pledge into a community levy and get the same refunds, votes and checks as residents." },
             { n: "Later", t: "Report → fund → build", b: "A public map where residents flag a missing ramp or broken pump, and turn it into a levy in one tap." },
           ].map((x) => (

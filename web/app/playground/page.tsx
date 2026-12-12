@@ -9,7 +9,7 @@ import { termsHash } from "@/lib/terms";
 import { Addr, Button, Card, Proof, Spinner } from "@/components/ui";
 import { gnot } from "@/lib/format";
 import { PageHeader } from "@/components/magic";
-import { UGNOT } from "@/lib/config";
+import { NETWORK_NAME, UGNOT } from "@/lib/config";
 import type { LevyDetail } from "@/lib/types";
 
 type Attack = {
@@ -138,7 +138,7 @@ export default function Playground() {
     <PageHeader
       eyebrow="Prove it"
       title="Attack playground"
-      lead="Try to steal from a live levy. Each button sends a real transaction to the Onyx testnet. The contract refuses it and writes the attempt to the levy's public log."
+      lead={`Try to steal from a live levy. Each button sends a real transaction to the ${NETWORK_NAME}. The contract refuses it and writes the attempt to the levy's public log.`}
     />
     <div className="container-page py-10">
       <div className="flex flex-wrap items-center gap-3">

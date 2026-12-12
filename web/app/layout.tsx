@@ -5,7 +5,7 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { Header, Logo } from "@/components/header";
-import { PACKAGE_URL, REALM_URL, REPO_URL } from "@/lib/config";
+import { IS_MAINNET, OTHER_NETWORK_URL, PACKAGE_URL, REALM_URL, REPO_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Naija Pledgewell — community levies that can't vanish",
@@ -25,8 +25,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div>
                 <Logo />
                 <p className="mt-4 max-w-sm text-sm leading-6 text-neutral-500">
-                  Community levies held by a public Gno.land realm. No treasurer, no admin key. Runs on the Onyx testnet; test GNOT has no
-                  value and ₦ figures are estimates.
+                  Community levies held by a public Gno.land realm. No treasurer, no admin key.{" "}
+                  {IS_MAINNET
+                    ? "Runs on Gno.land mainnet with real GNOT; ₦ figures are estimates."
+                    : "Runs on the Onyx testnet; test GNOT has no value and ₦ figures are estimates."}
+                  {OTHER_NETWORK_URL && (
+                    <>
+                      {" "}
+                      <a href={OTHER_NETWORK_URL} className="font-medium text-brand-700 underline underline-offset-2">
+                        {IS_MAINNET ? "Try the testnet version" : "Open the mainnet version"}
+                      </a>
+                    </>
+                  )}
                 </p>
               </div>
               <div>

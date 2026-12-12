@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/magic";
 import { checks, steps } from "@/lib/content";
-import { PACKAGE_PATH, PACKAGE_URL, REALM_PATH, REALM_URL, REPO_URL } from "@/lib/config";
+import { IS_MAINNET, PACKAGE_PATH, PACKAGE_URL, REALM_PATH, REALM_URL, REPO_URL } from "@/lib/config";
 
 export default function How() {
   return (
@@ -49,7 +49,7 @@ export default function How() {
       <ul className="mt-3 list-disc space-y-2 pl-5 text-neutral-600">
         <li>It can&apos;t see whether the transformer was actually installed. Pledgers&apos; votes are the check, so vote only after you&apos;ve seen the work.</li>
         <li>Someone who funds many wallets can sway votes, but only by putting real money in.</li>
-        <li>This version runs on the Onyx testnet with test GNOT. ₦ amounts are estimates.</li>
+        <li>{IS_MAINNET ? "This version runs on Gno.land mainnet with real GNOT. ₦ amounts are estimates." : "This version runs on the Onyx testnet with test GNOT. ₦ amounts are estimates."}</li>
       </ul>
 
       <h2 className="mt-12 text-xl font-semibold">For developers and judges</h2>

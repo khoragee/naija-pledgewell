@@ -6,10 +6,9 @@ import { useLevy } from "@/lib/useLevies";
 import { Addr, Card } from "@/components/ui";
 import { describeAction, when } from "@/lib/format";
 import { sha256Hex } from "@/lib/terms";
-import { GNOWEB, OWNER, REALM_PATH } from "@/lib/config";
+import { GNOWEB, NETWORK_NAME, OWNER, RAW_TX_URL, REALM_PATH } from "@/lib/config";
 import type { Receipt } from "@/lib/receipts";
 
-const RAW_TX = "https://rpc.onyx.testnets.gno.land/tx?hash=0x";
 const SOURCE = `${GNOWEB}/r/${OWNER}/levy/v1$source&file=levy.gno`;
 
 export default function ReceiptPage({ params }: { params: Promise<{ id: string; n: string }> }) {
@@ -77,7 +76,7 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string; 
       <div className="mt-5 grid gap-5 md:grid-cols-2">
         <Card>
           <p className="font-semibold">1 · The transaction that wrote it</p>
-          {receipts === undefined && <p className="mt-2 text-sm text-neutral-500">Looking it up on the Onyx indexer…</p>}
+          {receipts === undefined && <p className="mt-2 text-sm text-neutral-500">Looking it up on the indexer…</p>}
           {receipts !== undefined && !r && (
             <p className="mt-2 text-sm text-neutral-500">The indexer hasn&apos;t caught up with this entry yet. Try again in a minute.</p>
           )}
@@ -88,8 +87,8 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string; 
               <Row k="Block">{r.height.toLocaleString()}</Row>
               <Row k="Tx hash"><span className="break-all font-mono text-xs">{r.tx}</span></Row>
               {r.shared.length > 0 && <Row k="Same transaction also wrote">{r.shared.map((x) => <Link key={x} className="mr-2 text-emerald-700 underline" href={`/levies/${id}/receipt/${x}`}>#{x}</Link>)}</Row>}
-              <a href={`${RAW_TX}${r.tx}`} target="_blank" rel="noreferrer" className="inline-block font-medium text-emerald-700 underline underline-offset-2">
-                Open the raw transaction from the Onyx node ↗
+              <a href={`${RAW_TX_URL}${r.tx}`} target="_blank" rel="noreferrer" className="inline-block font-medium text-emerald-700 underline underline-offset-2">
+                Open the raw transaction from the {NETWORK_NAME} node ↗
               </a>
             </dl>
           )}

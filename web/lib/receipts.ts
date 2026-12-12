@@ -2,10 +2,9 @@
 // One transaction can write two entries (Pledge -> PLEDGED + FUNDED, Vote -> APPROVED + PAID);
 // those share the same time and actor, so log entries are grouped by (time, actor) and
 // zipped in order with the levy's successful MsgCall transactions from the indexer.
-import { REALM_PATH } from "./config";
+import { INDEXER_URL, REALM_PATH } from "./config";
 import type { LogEntry } from "./types";
 
-const INDEXER = "https://indexer.onyx.testnets.gno.land/graphql/query";
 
 export type Receipt = {
   n: number;
@@ -22,7 +21,8 @@ type Tx = { hash: string; height: number; index: number; func: string; args: str
 
 async function realmTxs(): Promise<Tx[]> {
   const query = `{getTransactions(where:{success:{eq:true}, messages:{value:{MsgCall:{pkg_path:{eq:"${REALM_PATH}"}}}}}){hash index block_height messages{value{... on MsgCall{pkg_path caller func args send}}}}}`;
-  const r = await fetch(INDEXER, {
+  if (!INDEXER_URL) return [];
+  const r = await fetch(INDEXER_URL, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ query }),
