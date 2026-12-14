@@ -1,6 +1,7 @@
 "use client";
 
 import { PageHeader, ShimmerButton } from "@/components/magic";
+import { ChainError } from "@/components/chain-error";
 import { useState } from "react";
 import { useLevies } from "@/lib/useLevies";
 import { LevyCard } from "@/components/levy-card";
@@ -28,7 +29,7 @@ export default function LeviesPage() {
           </button>
         ))}
       </div>
-      {error && <p className="mt-6 rounded-lg bg-rose-50 p-4 text-sm text-rose-700">Couldn&apos;t read the chain: {error}</p>}
+      {error && <ChainError error={error} />}
       <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {shown === null && !error && [0, 1, 2].map((i) => <div key={i} className="h-44 animate-pulse rounded-2xl bg-neutral-100" />)}
         {shown?.map((l) => <LevyCard key={l.id} l={l} />)}

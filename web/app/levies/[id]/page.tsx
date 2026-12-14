@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ChainError, isAwaitingApproval } from "@/components/chain-error";
 import { use, useEffect, useState } from "react";
 import { useLevy, waitForChange } from "@/lib/useLevies";
 import { useTx } from "@/lib/useTx";
@@ -26,8 +27,14 @@ export default function LevyPage({ params }: { params: Promise<{ id: string }> }
   if (error) {
     return (
       <div className="mx-auto max-w-3xl px-5 py-20 text-center">
-        <h1 className="text-2xl font-semibold">{error === "Levy not found" ? "Levy not found" : "Couldn't read the chain"}</h1>
-        <p className="mt-2 text-neutral-600">{error}</p>
+        {isAwaitingApproval(error) ? (
+          <div className="text-left"><ChainError error={error} /></div>
+        ) : (
+          <>
+            <h1 className="text-2xl font-semibold">{error === "Levy not found" ? "Levy not found" : "Couldn't read the chain"}</h1>
+            <p className="mt-2 text-neutral-600">{error}</p>
+          </>
+        )}
         <Link href="/levies" className="mt-6 inline-block font-semibold text-emerald-700">← All levies</Link>
       </div>
     );
