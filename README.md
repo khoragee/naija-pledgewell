@@ -75,6 +75,18 @@ Deployed on 12 Dec 2026 from the same deployer key as the Onyx testnet deploymen
 | Package | [`gno.land/p/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/assurance/v0`](https://gno.land/p/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/assurance/v0) | 2216418 | `srlJ+CtjWGikRgGDC9EjGm7JvY7QCEX16dVv9h9hCy0=` |
 | Realm | [`gno.land/r/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/levy/v1`](https://gno.land/r/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/levy/v1) | 2218562 | `3QJkq53GnCbDpbfrc09wB2E0tr6eNabfhgcvPPEONBE=` |
 
+### First mainnet levy: complete (15 Dec 2026)
+
+**"Solar street lights for Jakpa Road"** ([app](https://naijapledgewellmainnet.vercel.app/levies/1) · [gnoweb](https://gno.land/r/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/levy/v1:1)) ran the full happy path with real GNOT and three separate wallets:
+
+1. The organiser created the levy and locked a 0.005 GNOT bonus: goal 0.1 GNOT, 1-hour window, two 50% stages.
+2. A resident pledged 0.1 GNOT, so the levy was funded.
+3. The vendor invoiced stage 1 (`INV-001`, 0.05 GNOT). The resident approved it, and the realm paid the vendor.
+4. The vendor invoiced stage 2 (`INV-002`, 0.05 GNOT). The resident approved it, both stages are paid, and the levy is complete.
+5. The organiser reclaimed the bonus.
+
+Every step is in the levy's hash-chained log on gnoweb. A screen recording of the run is in the demo video (2:17–2:33).
+
 - **Web app on mainnet:** [naijapledgewellmainnet.vercel.app](https://naijapledgewellmainnet.vercel.app). It is the same code as the testnet app, built with `NEXT_PUBLIC_NETWORK=mainnet`.
 - **Differences from the Onyx copy:** the mainnet realm includes the fix for the amount-text issue (see Known issue). Receipt pages on mainnet need a transaction indexer; until one is configured (`NEXT_PUBLIC_INDEXER_URL`), they show the hash-chain check and source link without the tx lookup.
 
