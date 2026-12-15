@@ -2,9 +2,9 @@
 
 **Community levies that can't vanish.** Built on Gno.land for the Gnome Tavern hackathon.
 
-[![Watch the 2:38 demo](docs/screenshots/00-video.jpg)](https://youtu.be/zgqSpDdFWgg)
+[![Watch the 2:49 demo](docs/screenshots/00-video.jpg)](https://youtu.be/KFGh-Lgik-s)
 
-▶ **[Watch the 2:38 demo](https://youtu.be/zgqSpDdFWgg)** · **[Try the app](https://naijapledgewell.vercel.app)** · **[Pledge to live levy #2](https://naijapledgewell.vercel.app/levies/2)** · **[DoraHacks submission](https://dorahacks.io/build/54184d)**
+▶ **[Watch the 2:49 demo](https://youtu.be/KFGh-Lgik-s)** · **[Try the app](https://naijapledgewell.vercel.app)** · **[Pledge to live levy #2](https://naijapledgewell.vercel.app/levies/2)** · **[DoraHacks submission](https://dorahacks.io/build/54184d)**
 
 > **Now on Gno.land mainnet (gnoland-1).** App: [naijapledgewellmainnet.vercel.app](https://naijapledgewellmainnet.vercel.app) · Realm: [gno.land/r/g1ax0k…vpzf/levy/v1](https://gno.land/r/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/levy/v1) · The Onyx testnet app below keeps the full proof levies.
 
@@ -24,7 +24,7 @@ Pledgewell puts the levy in a Gno realm that nobody controls:
 | Levy realm | [`gno.land/r/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/levy/v1`](https://onyx.testnets.gno.land/r/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/levy/v1) |
 | Assurance engine package | [`gno.land/p/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/assurance/v0`](https://onyx.testnets.gno.land/p/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/assurance/v0) |
 | Web app | [naijapledgewell.vercel.app](https://naijapledgewell.vercel.app) |
-| Demo video (2:38) | [youtu.be/zgqSpDdFWgg](https://youtu.be/zgqSpDdFWgg) |
+| Demo video (2:49) | [youtu.be/KFGh-Lgik-s](https://youtu.be/KFGh-Lgik-s) |
 
 Deploy transactions on `onyx-1`: package `pgdHhYZKZTymwIdayD7djmtIO95h9rzxH1D5yfUr+3Q=`, realm v1 `p+ZtbL04bXNW3IYmjZ8DqAmYoleEZR8VUv/wIsZD/hk=`. (`levy/v0` is the same realm without the JSON read API; the app uses v1.)
 
