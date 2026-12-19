@@ -17,6 +17,20 @@ Pledgewell puts the levy in a Gno realm that nobody controls:
 - **7 safety checks before any money moves**, enforced by the realm itself.
 - **Every decision is logged**, including every refused attempt, in a hash-chained log anyone can re-verify.
 
+## Judges: check it in 2 minutes, no wallet needed
+
+1. **See a completed mainnet levy:** [gno.land/r/…/levy/v1:1](https://gno.land/r/g1ax0khu3ec8hg4wqu248nf62raf29yagspxvpzf/levy/v1:1). It was funded, invoiced twice, approved twice and paid out with real GNOT, and every step is in its hash-chained log.
+2. **See refused attacks with receipts:** [levy #1 on Onyx](https://naijapledgewell.vercel.app/levies/1) has seven refused attempts. Open any of them, for example [the lookalike wallet](https://naijapledgewell.vercel.app/levies/1/receipt/14).
+3. **See the failure path:** [levy #3 on Onyx](https://naijapledgewell.vercel.app/levies/3) missed its goal. The pledger was refunded 0.15 GNOT: the 0.1 GNOT pledge plus the whole bonus.
+4. **Read the rules:** [`levy.gno`](gno/r/levy/v1/levy.gno) holds the realm and [`assurance.gno`](gno/p/assurance/v0/assurance.gno) the reusable refund-and-bonus maths.
+
+| Criterion | Where to look |
+|---|---|
+| Technical quality (40%) | A reusable package (`p/assurance/v0`, 128-bit-safe MulDiv) and a realm on mainnet and Onyx. 26 tests cover the attack suite. Refusals are logged rather than panicking, so attacks stay on the record. |
+| User appeal (20%) | A web app with Adena, built-in onboarding, ₦ estimates and a public receipt page for every decision. |
+| Creativity (20%) | The first dominant assurance contract on Gno.land: the organiser's bonus pays residents if the levy fails. Lookalike-wallet and vendor-swap protection. A real Nigerian use case. |
+| Docs and demo (20%) | A [2:49 narrated demo](https://youtu.be/KFGh-Lgik-s) that includes the mainnet run, plus this README with every transaction hash. |
+
 ## Mainnet deployment (gnoland-1)
 
 Deployed on 12 Dec 2026 from the same deployer key as the Onyx testnet deployment.
